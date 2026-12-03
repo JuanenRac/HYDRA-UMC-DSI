@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- The server client and the recorded server answers now come from SDK 0.7.9, and the continuous integration fetches that tag.
+
 ## [0.4.1] - The remembered language is kept by the shared keeper of the SDK
 
 - The server client and the recorded server answers now come from SDK 0.7.8, and the continuous integration fetches that tag.
