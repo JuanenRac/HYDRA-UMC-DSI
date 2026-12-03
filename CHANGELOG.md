@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- **The password field of the sign-in has an eye:** it shows what was typed and hides it again (hidden by default, label in the eight languages). A test covers it and a new check (tools/check_password_eye.py, run by its own workflow) fails when a hidden field without an eye is added.
 - The server client and the recorded server answers now come from SDK 0.7.9, and the continuous integration fetches that tag.
 
 ## [0.4.1] - The remembered language is kept by the shared keeper of the SDK

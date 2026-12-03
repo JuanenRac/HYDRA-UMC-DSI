@@ -55,6 +55,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passCtrl = TextEditingController();
   final _pairingCtrl = TextEditingController();
   bool _isSubmitting = false;
+  bool _showPassword = false;
   int _pairedStamp = 0;
 
   // The on-screen keyboard writes into the field touched last.
@@ -342,9 +343,17 @@ class _LoginScreenState extends State<LoginScreen> {
                                 controller: _passCtrl,
                                 focusNode: _passFocus,
                                 keyboardType: none,
-                                obscureText: true,
+                                obscureText: !_showPassword,
                                 style: const TextStyle(fontSize: 16),
-                                decoration: InputDecoration(labelText: l10n.commonPassword, border: const OutlineInputBorder()),
+                                decoration: InputDecoration(
+                                  labelText: l10n.commonPassword,
+                                  border: const OutlineInputBorder(),
+                                  suffixIcon: IconButton(
+                                    tooltip: _showPassword ? l10n.loginHidePassword : l10n.loginShowPassword,
+                                    icon: Icon(_showPassword ? Icons.visibility_off : Icons.visibility),
+                                    onPressed: () => setState(() => _showPassword = !_showPassword),
+                                  ),
+                                ),
                               ),
                             ),
                           ],
