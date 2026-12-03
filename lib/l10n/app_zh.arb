@@ -482,6 +482,8 @@
   "commonStatus": "状态",
   "commonName": "名称",
   "commonPassword": "密码",
+  "loginShowPassword": "显示密码",
+  "loginHidePassword": "隐藏密码",
   "commonLanguage": "语言",
   "commonTheme": "主题",
   "commonType": "类型",

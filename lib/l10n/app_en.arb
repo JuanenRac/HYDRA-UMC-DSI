@@ -509,6 +509,8 @@
   "commonStatus": "Status",
   "commonName": "Name",
   "commonPassword": "Password",
+  "loginShowPassword": "Show password",
+  "loginHidePassword": "Hide password",
   "commonLanguage": "Language",
   "commonTheme": "Theme",
   "commonType": "Type",

@@ -482,6 +482,8 @@
   "commonStatus": "状態",
   "commonName": "名前",
   "commonPassword": "パスワード",
+  "loginShowPassword": "パスワードを表示",
+  "loginHidePassword": "パスワードを隠す",
   "commonLanguage": "言語",
   "commonTheme": "テーマ",
   "commonType": "種類",

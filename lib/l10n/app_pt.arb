@@ -482,6 +482,8 @@
   "commonStatus": "Estado",
   "commonName": "Nome",
   "commonPassword": "Palavra-passe",
+  "loginShowPassword": "Mostrar a palavra-passe",
+  "loginHidePassword": "Ocultar a palavra-passe",
   "commonLanguage": "Idioma",
   "commonTheme": "Tema",
   "commonType": "Tipo",
