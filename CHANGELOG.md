@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- **The shared tool lock no longer names the removed workflow:** `tools/shared_tools.lock.json` drops `dashboard-dispatch.yml`, which is not part of the repository any more.
+- **`pubspec.lock` records the commit of the SDK tag:** the resolved commit of `v0.8.0.0` is the one the tag names.
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 - **The copy of the server client and of the recorded answers has the routes of the update of the Android apps** that the SDK declares. Nothing changes on the screen.
