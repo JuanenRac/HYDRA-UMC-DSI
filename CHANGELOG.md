@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **The README is regenerated from its source:** the iOS app is listed as SwiftUI in the related repositories, in the eight languages.
+
 - **The coverage floor goes from 55 to 81 %:** the tests reach 81 %, so the floor now holds what is already tested.
 
 - **More tests for the camera frame finder and the safety service client:** the last whole JPEG frame of a stream (no markers, an unfinished frame, several frames at once) and every answer of the safety service (no verdict yet, a missing or wrong token, other statuses, a body that is not a verdict, an unreachable service, the header of the token).
