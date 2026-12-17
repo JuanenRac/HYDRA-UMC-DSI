@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.3] - Routes of the Android app update, a higher coverage floor, more tests and no scheduled workflows
+
 - **The README is regenerated from its source:** the iOS app is listed as SwiftUI in the related repositories, in the eight languages.
 
 - **The coverage floor goes from 55 to 81 %:** the tests reach 81 %, so the floor now holds what is already tested.
