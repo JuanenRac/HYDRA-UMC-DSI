@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **More tests for the camera frame finder and the safety service client:** the last whole JPEG frame of a stream (no markers, an unfinished frame, several frames at once) and every answer of the safety service (no verdict yet, a missing or wrong token, other statuses, a body that is not a verdict, an unreachable service, the header of the token).
+
 - **The shared tool lock no longer names the removed workflow:** `tools/shared_tools.lock.json` drops `dashboard-dispatch.yml`, which is not part of the repository any more.
 - **`pubspec.lock` records the commit of the SDK tag:** the resolved commit of `v0.8.0.0` is the one the tag names.
 
