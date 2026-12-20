@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- Test the global STOP buttons and the result banner.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers.
