@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # HYDRA-UMC-DSI - tools/sync_sdk_client.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """Keeps lib/generated/hydra_server_client.dart identical to the client the SDK generates from the server contract.
