@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The name and e-mail of the author are now in the file headers.
+
 - **The SDK is pinned to its release 0.8.0.1:** every reference to HYDRA-UMC-SDK in this repository (dependency pins, workflow downloads and the lock file where there is one) names the tag v0.8.0.1.
 - **The coverage floor leaves a margin of one point (80 %):** the run counts a few lines more or fewer from one run to the next (between 3279 and 3281 of 4049, about 81 %), so a floor at exactly 81 % failed a run that changed nothing. The floor goes up again when the tests have a point to spare.
 
