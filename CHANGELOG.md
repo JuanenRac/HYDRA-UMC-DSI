@@ -5,7 +5,6 @@
 ### Added
 
 - Test the global STOP buttons and the result banner.
-- Test that every text answers in the eight languages.
 
 ### Changed
 
