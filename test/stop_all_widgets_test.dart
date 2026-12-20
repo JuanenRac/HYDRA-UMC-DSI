@@ -179,7 +179,7 @@ void main() {
     final l10n = await _en();
     vm.show(result: StopAllResult.fromRobots(const [StopAllRobot(robotId: 1, name: 'Arm', stopped: true)]));
     await tester.pump();
-    await tester.tap(find.byTooltip(l10n.stopAllClose));
+    await tester.tap(find.byTooltip(l10n.commonClose));
     await tester.pump();
     expect(vm.stopAllResult, isNull);
     expect(find.byKey(const Key('stop-all-result')), findsNothing);
