@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+
+- Test the global STOP buttons and the result banner.
+- Test that every text answers in the eight languages.
+
 ### Changed
 
 - The name and e-mail of the author are now in the file headers.
