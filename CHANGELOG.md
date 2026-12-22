@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.4.4] - Global STOP tests and SDK 0.8.0.1
 
 ### Added
 
