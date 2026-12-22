@@ -1,6 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.4.4] - Global STOP tests and SDK 0.8.0.2
+
+- The recorded server answers used by the tests are the current ones of the SDK.
 
 ### Added
 
