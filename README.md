@@ -20,7 +20,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Language-Dart-0175C2.svg" alt="Language">
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20CM5-E34F26.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Tests-526%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.4.3-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.4.4-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
 
@@ -42,7 +42,7 @@ A native Flutter touch UI (Dart, real Linux desktop target) for HYDRA-UMC's own 
 
 | | |
 |---|---|
-| Version | `0.4.3` |
+| Version | `0.4.4` |
 | Maturity | Functional |
 | Tests | 526 (`flutter test`) |
 | Stack | Flutter 3.x / Dart |
@@ -95,7 +95,7 @@ Each line is one part of this repository and the light says how far it is today.
 
 **Status: scaffold + all 6 catalog screens implemented and connected to the real REMOTE_API.md contract.** `flutter analyze` clean, `flutter build windows` and `flutter build linux` (via WSL2) both produce a running binary, `flutter test` passes - see "Building" below for exactly what has and hasn't been verified, including the remaining gap between this WSL2 verification and the real CM5 hardware.
 
-**One local screen at a time, who connects and the access options of the server.** The kiosk installer installs the app only when the setting `HYDRA_LOCAL_SCREEN` is `dsi` (`sudo kiosk/install_kiosk.sh --screen dsi` saves it in `/etc/hydra-umc/local-screen.conf`); the default is `hdmi`, the HDMI kiosk of HYDRA-UMC-OS, and `none` leaves the console to nobody, so the two kiosks never claim `tty1` together (`tools/verify_kiosk_screen.py` tests it against stubs; it has not run on a CM5). A Connections button in the access panel opens a simple list of the apps the server has seen and the latest sign-ins, refused sign-ins, sign-outs and ended sessions (an administrator sees every entry, any other account only its own; no password or token, and an address only if the server keeps it). For administrators, a second button opens nine switches read from the server configuration (the health route without a sign-in, the announcement of the global stop, keeping client addresses, camera pictures without a ticket, a token in the WebSocket address, blanking secrets in the log, the signature of a spoken confirmation, the password of an IP camera through the environment of its process, TLS of a new installation); each shows where its value comes from, only what changed is sent, and a change that lowers the protection asks first. Texts in the eight languages.
+**One local screen at a time, who connects and the access options of the server.** The kiosk installer installs the app only when the setting `HYDRA_LOCAL_SCREEN` is `dsi` (`sudo kiosk/install_kiosk.sh --screen dsi` saves it in `/etc/hydra-umc/local-screen.conf`); the default is `hdmi`, the HDMI kiosk of HYDRA-UMC-OS, and `none` leaves the console to nobody, so the two kiosks never claim `tty1` together (`tools/verify_kiosk_screen.py` tests it against stubs; it has not run on a CM5). A Connections button in the access panel opens a simple list of the apps the server has seen and the latest sign-ins, refused sign-ins, sign-outs and ended sessions (an administrator sees every entry, any other account only its own; no password or token, and an address only if the server keeps it). For administrators, a second button opens ten switches read from the server configuration (the health route without a sign-in, the announcement of the global stop, keeping client addresses, camera pictures without a ticket, a token in the WebSocket address, blanking secrets in the log, the signature of a spoken confirmation, the password of an IP camera through the environment of its process, TLS of a new installation, the flash with a signed update manifest, off by default); each shows where its value comes from, only what changed is sent, and a change that lowers the protection asks first. Texts in the eight languages.
 
 ## 🧩 Role in HYDRA-UMC
 

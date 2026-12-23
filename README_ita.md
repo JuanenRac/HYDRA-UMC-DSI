@@ -20,7 +20,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Language-Dart-0175C2.svg" alt="Language">
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20CM5-E34F26.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Tests-526%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.4.3-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.4.4-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
 
@@ -42,7 +42,7 @@ Un'interfaccia touch nativa in Flutter (Dart, con target reale desktop Linux) pe
 
 | | |
 |---|---|
-| Versione | `0.4.3` |
+| Versione | `0.4.4` |
 | Maturità | Funzionale |
 | Test | 526 (`flutter test`) |
 | Tecnologia | Flutter 3.x / Dart |
@@ -95,7 +95,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 
 **Stato: scaffold + tutte le 6 schermate del catalogo implementate e collegate al contratto reale REMOTE_API.md.** `flutter analyze` pulito, sia `flutter build windows` che `flutter build linux` (via WSL2) producono un binario funzionante, `flutter test` passa - vedere "Compilazione" più sotto per cosa è stato verificato e cosa no, incluso il divario rimasto tra questa verifica su WSL2 e il vero hardware della CM5.
 
-**Un solo schermo locale alla volta, chi si connette e le opzioni di accesso del server.** L'installatore del chiosco installa l'app solo quando l'impostazione `HYDRA_LOCAL_SCREEN` è `dsi` (`sudo kiosk/install_kiosk.sh --screen dsi` la salva in `/etc/hydra-umc/local-screen.conf`); il valore predefinito è `hdmi`, il chiosco HDMI di HYDRA-UMC-OS, e `none` lascia la console a nessuno, così i due chioschi non reclamano mai `tty1` insieme (`tools/verify_kiosk_screen.py` lo prova con simulazioni; non eseguito su un CM5). Un pulsante Connessioni del pannello di accesso apre un elenco semplice delle app che il server ha visto e degli ultimi accessi, accessi rifiutati, uscite e sessioni terminate (un amministratore vede tutte le voci, qualunque altro account solo le proprie; né password né token, e un indirizzo solo se il server lo conserva). Per gli amministratori, un secondo pulsante apre nove interruttori letti dalla configurazione del server (la route di salute senza accesso, l'annuncio dell'arresto globale, la conservazione degli indirizzi dei client, le immagini della telecamera senza ticket, un token nell'indirizzo del WebSocket, l'oscuramento dei segreti nel registro, la firma di una conferma vocale, la password di una telecamera IP tramite l'ambiente del suo processo, il TLS di una nuova installazione); ciascuno mostra da dove viene il suo valore, si invia solo ciò che è cambiato e una modifica che abbassa la protezione chiede prima conferma. Testi negli otto idiomi.
+**Un solo schermo locale alla volta, chi si connette e le opzioni di accesso del server.** L'installatore del chiosco installa l'app solo quando l'impostazione `HYDRA_LOCAL_SCREEN` è `dsi` (`sudo kiosk/install_kiosk.sh --screen dsi` la salva in `/etc/hydra-umc/local-screen.conf`); il valore predefinito è `hdmi`, il chiosco HDMI di HYDRA-UMC-OS, e `none` lascia la console a nessuno, così i due chioschi non reclamano mai `tty1` insieme (`tools/verify_kiosk_screen.py` lo prova con simulazioni; non eseguito su un CM5). Un pulsante Connessioni del pannello di accesso apre un elenco semplice delle app che il server ha visto e degli ultimi accessi, accessi rifiutati, uscite e sessioni terminate (un amministratore vede tutte le voci, qualunque altro account solo le proprie; né password né token, e un indirizzo solo se il server lo conserva). Per gli amministratori, un secondo pulsante apre dieci interruttori letti dalla configurazione del server (la route di salute senza accesso, l'annuncio dell'arresto globale, la conservazione degli indirizzi dei client, le immagini della telecamera senza ticket, un token nell'indirizzo del WebSocket, l'oscuramento dei segreti nel registro, la firma di una conferma vocale, la password di una telecamera IP tramite l'ambiente del suo processo, il TLS di una nuova installazione, il flash con un manifesto di aggiornamento firmato, disattivato per impostazione predefinita); ciascuno mostra da dove viene il suo valore, si invia solo ciò che è cambiato e una modifica che abbassa la protezione chiede prima conferma. Testi negli otto idiomi.
 
 ## 🧩 Ruolo in HYDRA-UMC
 

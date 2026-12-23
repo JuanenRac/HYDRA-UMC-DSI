@@ -20,7 +20,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Language-Dart-0175C2.svg" alt="Language">
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20CM5-E34F26.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Tests-526%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.4.3-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.4.4-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
 
@@ -42,7 +42,7 @@ Uma interface tátil Flutter nativa (Dart, alvo real de desktop Linux) para o ec
 
 | | |
 |---|---|
-| Versão | `0.4.3` |
+| Versão | `0.4.4` |
 | Maturidade | Funcional |
 | Testes | 526 (`flutter test`) |
 | Tecnologia | Flutter 3.x / Dart |
@@ -95,7 +95,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 
 **Estado: estrutura base + os 6 ecrãs do catálogo implementados e ligados ao contrato real do REMOTE_API.md.** `flutter analyze` limpo, `flutter build windows` e `flutter build linux` (via WSL2) produzem ambos um binário que arranca, `flutter test` passa - veja "Compilação" abaixo para saber exatamente o que foi e não foi verificado, incluindo a lacuna que resta entre esta verificação em WSL2 e o hardware CM5 real.
 
-**Um só ecrã local de cada vez, quem se liga e as opções de acesso do servidor.** O instalador do quiosque só instala a aplicação quando a definição `HYDRA_LOCAL_SCREEN` é `dsi` (`sudo kiosk/install_kiosk.sh --screen dsi` guarda-a em `/etc/hydra-umc/local-screen.conf`); o valor por omissão é `hdmi`, o quiosque HDMI do HYDRA-UMC-OS, e `none` deixa a consola a ninguém, de modo que os dois quiosques nunca reclamam o `tty1` em simultâneo (`tools/verify_kiosk_screen.py` testa-o com simulações; não foi executado num CM5). Um botão Ligações do painel de acesso abre uma lista simples das aplicações que o servidor viu e das últimas entradas, entradas recusadas, saídas e sessões terminadas (um administrador vê todas as entradas, qualquer outra conta só as suas; sem palavras-passe nem tokens, e um endereço só se o servidor o guardar). Para administradores, um segundo botão abre nove interruptores lidos da configuração do servidor (a rota de saúde sem iniciar sessão, o anúncio da paragem global, guardar os endereços dos clientes, imagens da câmara sem bilhete, um token no endereço do WebSocket, ocultar segredos no registo, a assinatura de uma confirmação falada, a palavra-passe de uma câmara IP através do ambiente do seu processo, o TLS de uma instalação nova); cada um mostra de onde vem o seu valor, só se envia o que mudou e uma alteração que baixe a proteção pergunta primeiro. Textos nos oito idiomas.
+**Um só ecrã local de cada vez, quem se liga e as opções de acesso do servidor.** O instalador do quiosque só instala a aplicação quando a definição `HYDRA_LOCAL_SCREEN` é `dsi` (`sudo kiosk/install_kiosk.sh --screen dsi` guarda-a em `/etc/hydra-umc/local-screen.conf`); o valor por omissão é `hdmi`, o quiosque HDMI do HYDRA-UMC-OS, e `none` deixa a consola a ninguém, de modo que os dois quiosques nunca reclamam o `tty1` em simultâneo (`tools/verify_kiosk_screen.py` testa-o com simulações; não foi executado num CM5). Um botão Ligações do painel de acesso abre uma lista simples das aplicações que o servidor viu e das últimas entradas, entradas recusadas, saídas e sessões terminadas (um administrador vê todas as entradas, qualquer outra conta só as suas; sem palavras-passe nem tokens, e um endereço só se o servidor o guardar). Para administradores, um segundo botão abre dez interruptores lidos da configuração do servidor (a rota de saúde sem iniciar sessão, o anúncio da paragem global, guardar os endereços dos clientes, imagens da câmara sem bilhete, um token no endereço do WebSocket, ocultar segredos no registo, a assinatura de uma confirmação falada, a palavra-passe de uma câmara IP através do ambiente do seu processo, o TLS de uma instalação nova, a gravação com um manifesto de atualização assinado, desativada por predefinição); cada um mostra de onde vem o seu valor, só se envia o que mudou e uma alteração que baixe a proteção pergunta primeiro. Textos nos oito idiomas.
 
 ## 🧩 Papel no HYDRA-UMC
 

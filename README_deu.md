@@ -20,7 +20,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Language-Dart-0175C2.svg" alt="Language">
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20CM5-E34F26.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Tests-526%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.4.3-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.4.4-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
 
@@ -42,7 +42,7 @@ Eine native Flutter-Touch-UI (Dart, mit echtem Linux-Desktop-Ziel) für HYDRA-UM
 
 | | |
 |---|---|
-| Version | `0.4.3` |
+| Version | `0.4.4` |
 | Reifegrad | Funktionsfähig |
 | Tests | 526 (`flutter test`) |
 | Technik | Flutter 3.x / Dart |
@@ -95,7 +95,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 
 **Status: Grundgerüst + alle 6 Katalogbildschirme implementiert und an den echten REMOTE_API.md-Vertrag angebunden.** `flutter analyze` sauber, `flutter build windows` und `flutter build linux` (über WSL2) erzeugen beide eine lauffähige Binärdatei, `flutter test` besteht - siehe "Build" weiter unten für genau das, was bereits verifiziert ist und was nicht, einschließlich der verbleibenden Lücke zwischen dieser WSL2-Verifikation und der echten CM5-Hardware.
 
-**Immer nur ein lokaler Bildschirm, wer sich verbindet und die Zugriffsoptionen des Servers.** Der Kiosk-Installer installiert die App nur, wenn die Einstellung `HYDRA_LOCAL_SCREEN` den Wert `dsi` hat (`sudo kiosk/install_kiosk.sh --screen dsi` speichert sie in `/etc/hydra-umc/local-screen.conf`); der Standard ist `hdmi`, der HDMI-Kiosk von HYDRA-UMC-OS, und `none` überlässt die Konsole niemandem, sodass beide Kioske `tty1` nie gleichzeitig beanspruchen (`tools/verify_kiosk_screen.py` prüft das gegen Attrappen; auf einem CM5 nicht ausgeführt). Eine Schaltfläche Verbindungen im Zugriffsbereich öffnet eine einfache Liste der Apps, die der Server gesehen hat, und der letzten Anmeldungen, abgelehnten Anmeldungen, Abmeldungen und beendeten Sitzungen (ein Administrator sieht alle Einträge, jedes andere Konto nur seine eigenen; weder Passwort noch Token, und eine Adresse nur, wenn der Server sie speichert). Für Administratoren öffnet eine zweite Schaltfläche neun Schalter, gelesen aus der Serverkonfiguration (die Health-Route ohne Anmeldung, die Ankündigung des globalen Stopps, das Behalten von Client-Adressen, Kamerabilder ohne Ticket, ein Token in der WebSocket-Adresse, das Schwärzen von Geheimnissen im Protokoll, die Signatur einer gesprochenen Bestätigung, das Kamerapasswort über die Umgebung des Prozesses, das TLS einer neuen Installation); jeder zeigt, woher sein Wert stammt, nur Geändertes wird gesendet, und eine Änderung, die den Schutz senkt, fragt vorher. Texte in den acht Sprachen.
+**Immer nur ein lokaler Bildschirm, wer sich verbindet und die Zugriffsoptionen des Servers.** Der Kiosk-Installer installiert die App nur, wenn die Einstellung `HYDRA_LOCAL_SCREEN` den Wert `dsi` hat (`sudo kiosk/install_kiosk.sh --screen dsi` speichert sie in `/etc/hydra-umc/local-screen.conf`); der Standard ist `hdmi`, der HDMI-Kiosk von HYDRA-UMC-OS, und `none` überlässt die Konsole niemandem, sodass beide Kioske `tty1` nie gleichzeitig beanspruchen (`tools/verify_kiosk_screen.py` prüft das gegen Attrappen; auf einem CM5 nicht ausgeführt). Eine Schaltfläche Verbindungen im Zugriffsbereich öffnet eine einfache Liste der Apps, die der Server gesehen hat, und der letzten Anmeldungen, abgelehnten Anmeldungen, Abmeldungen und beendeten Sitzungen (ein Administrator sieht alle Einträge, jedes andere Konto nur seine eigenen; weder Passwort noch Token, und eine Adresse nur, wenn der Server sie speichert). Für Administratoren öffnet eine zweite Schaltfläche zehn Schalter, gelesen aus der Serverkonfiguration (die Health-Route ohne Anmeldung, die Ankündigung des globalen Stopps, das Behalten von Client-Adressen, Kamerabilder ohne Ticket, ein Token in der WebSocket-Adresse, das Schwärzen von Geheimnissen im Protokoll, die Signatur einer gesprochenen Bestätigung, das Kamerapasswort über die Umgebung des Prozesses, das TLS einer neuen Installation, das Flashen mit einem signierten Update-Manifest, standardmäßig aus); jeder zeigt, woher sein Wert stammt, nur Geändertes wird gesendet, und eine Änderung, die den Schutz senkt, fragt vorher. Texte in den acht Sprachen.
 
 ## 🧩 Rolle in HYDRA-UMC
 

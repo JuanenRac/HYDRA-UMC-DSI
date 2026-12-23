@@ -20,7 +20,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/Language-Dart-0175C2.svg" alt="Language">
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20CM5-E34F26.svg" alt="Platform">
   <img src="https://img.shields.io/badge/Tests-526%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.4.3-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.4.4-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-functional-0F6CBD.svg" alt="Maturity">
 </p>
 
@@ -42,7 +42,7 @@ Una interfaz táctil nativa en Flutter (Dart, con target real de escritorio Linu
 
 | | |
 |---|---|
-| Versión | `0.4.3` |
+| Versión | `0.4.4` |
 | Madurez | Funcional |
 | Tests | 526 (`flutter test`) |
 | Tecnología | Flutter 3.x / Dart |
@@ -95,7 +95,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 
 **Estado: scaffold + las 6 pantallas del catálogo implementadas y conectadas al contrato real REMOTE_API.md.** `flutter analyze` limpio, `flutter build windows` y `flutter build linux` (vía WSL2) producen ambos un binario en ejecución, `flutter test` pasa - ver "Compilación" más abajo para lo que sí se ha verificado y lo que no, incluyendo la brecha que queda entre esta verificación en WSL2 y el hardware real de la CM5.
 
-**Una sola pantalla local a la vez, quién se conecta y las opciones de acceso del servidor.** El instalador del kiosco instala la app solo cuando el ajuste `HYDRA_LOCAL_SCREEN` es `dsi` (`sudo kiosk/install_kiosk.sh --screen dsi` lo guarda en `/etc/hydra-umc/local-screen.conf`); el valor por defecto es `hdmi`, el kiosco HDMI de HYDRA-UMC-OS, y `none` deja la consola a nadie, de modo que los dos kioscos nunca reclaman `tty1` a la vez (`tools/verify_kiosk_screen.py` lo prueba con simulaciones; no se ha ejecutado en una CM5). Un botón Conexiones del panel de acceso abre una lista sencilla de las apps que el servidor ha visto y de las últimas entradas, entradas rechazadas, salidas y sesiones terminadas (un administrador ve todas las entradas, cualquier otra cuenta solo las suyas; sin contraseñas ni tokens, y una dirección solo si el servidor la guarda). Para administradores, un segundo botón abre nueve interruptores leídos de la configuración del servidor (la ruta de salud sin iniciar sesión, el anuncio de la parada global, guardar las direcciones de los clientes, imágenes de cámara sin ticket, un token en la dirección del WebSocket, ocultar secretos en el registro, la firma de una confirmación hablada, la contraseña de una cámara IP por el entorno de su proceso, el TLS de una instalación nueva); cada uno muestra de dónde viene su valor, solo se envía lo que cambió y un cambio que baja la protección pregunta antes. Textos en los ocho idiomas.
+**Una sola pantalla local a la vez, quién se conecta y las opciones de acceso del servidor.** El instalador del kiosco instala la app solo cuando el ajuste `HYDRA_LOCAL_SCREEN` es `dsi` (`sudo kiosk/install_kiosk.sh --screen dsi` lo guarda en `/etc/hydra-umc/local-screen.conf`); el valor por defecto es `hdmi`, el kiosco HDMI de HYDRA-UMC-OS, y `none` deja la consola a nadie, de modo que los dos kioscos nunca reclaman `tty1` a la vez (`tools/verify_kiosk_screen.py` lo prueba con simulaciones; no se ha ejecutado en una CM5). Un botón Conexiones del panel de acceso abre una lista sencilla de las apps que el servidor ha visto y de las últimas entradas, entradas rechazadas, salidas y sesiones terminadas (un administrador ve todas las entradas, cualquier otra cuenta solo las suyas; sin contraseñas ni tokens, y una dirección solo si el servidor la guarda). Para administradores, un segundo botón abre diez interruptores leídos de la configuración del servidor (la ruta de salud sin iniciar sesión, el anuncio de la parada global, guardar las direcciones de los clientes, imágenes de cámara sin ticket, un token en la dirección del WebSocket, ocultar secretos en el registro, la firma de una confirmación hablada, la contraseña de una cámara IP por el entorno de su proceso, el TLS de una instalación nueva, la grabación con un manifiesto de actualización firmado, desactivada por defecto); cada uno muestra de dónde viene su valor, solo se envía lo que cambió y un cambio que baja la protección pregunta antes. Textos en los ocho idiomas.
 
 ## 🧩 Papel en HYDRA-UMC
 
