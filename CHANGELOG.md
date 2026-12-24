@@ -16,6 +16,7 @@
 
 ### Changed
 
+- **The vendored server answers and generated client are refreshed from the SDK:** `test/fixtures/server-answers.json` and `lib/generated/hydra_server_client.dart` now also describe `GET /api/admin/operator-pin` and `POST /api/admin/operator-pin/reset`, as `tools/sync_sdk_answers.py` and `tools/sync_sdk_client.py` copy them (only additions; the app does not call these routes yet).
 - The lock of the shared tools records the current text of `tools/status_lights.py` and `tools/universal_readme_check.py`.
 - The name and e-mail of the author are now in the file headers.
 
