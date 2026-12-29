@@ -73,6 +73,12 @@ Future<void> _loadFonts() async {
 
   await load('Roboto', ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf']);
   await load('MaterialIcons', ['MaterialIcons-Regular.otf']);
+  // The panel asks for the "monospace" family; the Linux runner has it as DejaVu Sans Mono.
+  final mono = File('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf');
+  if (mono.existsSync()) {
+    final loader = FontLoader('monospace')..addFont(Future.value(ByteData.sublistView(mono.readAsBytesSync())));
+    await loader.load();
+  }
 }
 
 void main() {
