@@ -107,6 +107,16 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
   <img src="images/architecture.svg" alt="HYDRA-UMC-DSI architecture" width="100%">
 </p>
 
+## 🖼️ Schermate
+
+Catturate su un banco di prova con dati di esempio inventati e senza alcuna installazione reale dietro.
+
+<p align="center">
+  <img src="images/screenshots/screens.png" alt="Schermate del pannello" width="100%">
+</p>
+
+<p align="center"><em>Cruscotto, controllo, vista 3D e impostazioni, disegnati con dati inventati (senza pannello, robot o server).</em></p>
+
 ## 🚀 Avvio rapido
 
 Richiede l'SDK Flutter stabile (3.x) con supporto desktop Linux.
@@ -183,7 +193,7 @@ HYDRA-UMC-DSI/
 ├── tools/                                                            strumenti del progetto e controlli della CI
 ├── test/                                                             widget_test, format_uptime_test, localization_test, robot_view_model_test, robot_view_model_silent_refresh_test, auth_prefs_test, hydra_websocket_test, hostile_answers_test, hydra_error_test, play_confirmation_test, stop_long_press_test
 ├── .github/                                                          workflow di CI e modelli di segnalazione
-├── images/                                                           banner e immagini del README
+├── images/                                                           Banner e schermate del README
 ├── build.bat / build.sh                                              flutter pub get + incremento versione + flutter build windows (verifica sulla macchina di sviluppo)
 ├── build_linux.sh                                                    flutter pub get + flutter build linux (il vero target CM5 - eseguire su Linux reale)
 ├── run_dev.bat / run_dev.sh                                          flutter run - modalità simulazione desktop

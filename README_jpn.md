@@ -107,6 +107,16 @@ Compute Module 5 上の HYDRA-UMC 自身の 5"/7" DSI タッチスクリーン�
   <img src="images/architecture.svg" alt="HYDRA-UMC-DSI architecture" width="100%">
 </p>
 
+## 🖼️ スクリーンショット
+
+テストベンチで架空のサンプルデータを使って撮影したもので、実際の設備は接続されていません。
+
+<p align="center">
+  <img src="images/screenshots/screens.png" alt="パネルの画面" width="100%">
+</p>
+
+<p align="center"><em>ダッシュボード、操作、3D ビュー、設定の画面を架空のデータで描画したものです（パネル、ロボット、サーバーなし）。</em></p>
+
 ## 🚀 クイックスタート
 
 Linux デスクトップ対応の安定版 Flutter SDK（3.x）が必要です。
@@ -183,7 +193,7 @@ HYDRA-UMC-DSI/
 ├── tools/                                                            プロジェクトのツールと CI の検査
 ├── test/                                                             widget_test、format_uptime_test、localization_test、robot_view_model_test、robot_view_model_silent_refresh_test、auth_prefs_test、hydra_websocket_test、hostile_answers_test、hydra_error_test, play_confirmation_test, stop_long_press_test
 ├── .github/                                                          CI ワークフローと Issue テンプレート
-├── images/                                                           バナーと README の図
+├── images/                                                           README のバナーとスクリーンショット
 ├── build.bat / build.sh                                              flutter pub get + バージョン加算 + flutter build windows（開発機での検証）
 ├── build_linux.sh                                                    flutter pub get + flutter build linux（実際の CM5 ターゲット——実際の Linux 上で実行）
 ├── run_dev.bat / run_dev.sh                                          flutter run —— デスクトップシミュレーションモード

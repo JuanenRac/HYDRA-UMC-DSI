@@ -107,6 +107,16 @@ GPL-3.0-or-later - see LICENSE
   <img src="images/architecture.svg" alt="HYDRA-UMC-DSI architecture" width="100%">
 </p>
 
+## 🖼️ 屏幕截图
+
+在测试台上使用虚构的示例数据截取，背后没有真实的安装。
+
+<p align="center">
+  <img src="images/screenshots/screens.png" alt="面板界面" width="100%">
+</p>
+
+<p align="center"><em>仪表板、控制、3D 视图和设置，用虚构数据绘制（没有面板、机器人或服务器）。</em></p>
+
 ## 🚀 快速开始
 
 需要支持 Linux 桌面的稳定版 Flutter SDK（3.x）。
@@ -183,7 +193,7 @@ HYDRA-UMC-DSI/
 ├── tools/                                                            项目工具和 CI 检查
 ├── test/                                                             widget_test、format_uptime_test、localization_test、robot_view_model_test、robot_view_model_silent_refresh_test、auth_prefs_test、hydra_websocket_test、hostile_answers_test、hydra_error_test, play_confirmation_test, stop_long_press_test
 ├── .github/                                                          CI 工作流和 Issue 模板
-├── images/                                                           横幅和 README 的图片
+├── images/                                                           README 横幅和截图
 ├── build.bat / build.sh                                              flutter pub get + 版本递增 + flutter build windows（开发机验证）
 ├── build_linux.sh                                                    flutter pub get + flutter build linux（真正的 CM5 目标——在真实 Linux 上运行）
 ├── run_dev.bat / run_dev.sh                                          flutter run —— 桌面模拟模式
