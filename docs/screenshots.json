@@ -1,0 +1,27 @@
+{
+  "screens": [
+    {
+      "file": "screens.png",
+      "alt": {
+        "en": "Screens of the panel",
+        "es": "Pantallas del panel",
+        "fr": "Écrans du panneau",
+        "it": "Schermate del pannello",
+        "de": "Bildschirme des Panels",
+        "zh": "面板界面",
+        "ja": "パネルの画面",
+        "pt": "Ecrãs do painel"
+      },
+      "caption": {
+        "en": "Dashboard, control, 3D view and settings, drawn with invented data (no panel, robot or server).",
+        "es": "Tablero, control, vista 3D y ajustes, dibujados con datos inventados (sin panel, robot ni servidor).",
+        "fr": "Tableau de bord, contrôle, vue 3D et réglages, dessinés avec des données inventées (sans panneau, robot ni serveur).",
+        "it": "Cruscotto, controllo, vista 3D e impostazioni, disegnati con dati inventati (senza pannello, robot o server).",
+        "de": "Übersicht, Steuerung, 3D-Ansicht und Einstellungen, mit erfundenen Daten gezeichnet (ohne Panel, Roboter oder Server).",
+        "zh": "仪表板、控制、3D 视图和设置，用虚构数据绘制（没有面板、机器人或服务器）。",
+        "ja": "ダッシュボード、操作、3D ビュー、設定の画面を架空のデータで描画したものです（パネル、ロボット、サーバーなし）。",
+        "pt": "Painel, controlo, vista 3D e definições, desenhados com dados inventados (sem painel físico, robô nem servidor)."
+      }
+    }
+  ]
+}

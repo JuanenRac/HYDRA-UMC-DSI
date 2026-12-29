@@ -107,6 +107,16 @@ O **HYDRA-UMC-DSI** é o ecrã tátil da própria CM5: uma aplicação Flutter n
   <img src="images/architecture.svg" alt="HYDRA-UMC-DSI architecture" width="100%">
 </p>
 
+## 🖼️ Capturas de ecrã
+
+Capturadas numa bancada de testes com dados de exemplo inventados e sem qualquer instalação real por trás.
+
+<p align="center">
+  <img src="images/screenshots/screens.png" alt="Ecrãs do painel" width="100%">
+</p>
+
+<p align="center"><em>Painel, controlo, vista 3D e definições, desenhados com dados inventados (sem painel físico, robô nem servidor).</em></p>
+
 ## 🚀 Início rápido
 
 Requer o SDK Flutter estável (3.x) com suporte para ambiente de trabalho Linux.
@@ -183,7 +193,7 @@ HYDRA-UMC-DSI/
 ├── tools/                                                            ferramentas do projeto e verificações da CI
 ├── test/                                                             widget_test, format_uptime_test, localization_test, robot_view_model_test, robot_view_model_silent_refresh_test, auth_prefs_test, hydra_websocket_test, hostile_answers_test, hydra_error_test, play_confirmation_test, stop_long_press_test
 ├── .github/                                                          fluxo de CI e modelos de problemas
-├── images/                                                           faixa e imagens do README
+├── images/                                                           Banner e capturas do README
 ├── build.bat / build.sh                                              flutter pub get + subida de versão + flutter build windows (verificação na máquina de desenvolvimento)
 ├── build_linux.sh                                                    flutter pub get + flutter build linux (o alvo CM5 real - executar num Linux real)
 ├── run_dev.bat / run_dev.sh                                          flutter run - modo de simulação de desktop

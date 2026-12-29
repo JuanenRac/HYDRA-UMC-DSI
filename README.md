@@ -107,6 +107,16 @@ Each line is one part of this repository and the light says how far it is today.
   <img src="images/architecture.svg" alt="HYDRA-UMC-DSI architecture" width="100%">
 </p>
 
+## 🖼️ Screenshots
+
+Captured on a test bench with made-up sample data and no real installation behind them.
+
+<p align="center">
+  <img src="images/screenshots/screens.png" alt="Screens of the panel" width="100%">
+</p>
+
+<p align="center"><em>Dashboard, control, 3D view and settings, drawn with invented data (no panel, robot or server).</em></p>
+
 ## 🚀 Quick start
 
 Requires the stable Flutter SDK (3.x) with Linux desktop support.
@@ -183,7 +193,7 @@ HYDRA-UMC-DSI/
 ├── tools/                                                            project tools and CI checks
 ├── test/                                                             widget_test, format_uptime_test, localization_test, robot_view_model_test, robot_view_model_silent_refresh_test, auth_prefs_test, hydra_websocket_test, hostile_answers_test, hydra_error_test, play_confirmation_test, stop_long_press_test
 ├── .github/                                                          CI workflow and issue templates
-├── images/                                                           banner and the pictures of the README
+├── images/                                                           README banner and screenshots
 ├── build.bat / build.sh                                              flutter pub get + version bump + flutter build windows (dev-machine verification)
 ├── build_linux.sh                                                    flutter pub get + flutter build linux (the real CM5 target - run on real Linux)
 ├── run_dev.bat / run_dev.sh                                          flutter run - desktop simulation mode
