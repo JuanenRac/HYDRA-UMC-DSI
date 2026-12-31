@@ -6,6 +6,6 @@
 // last build.
 // =============================================================================
 
-const String kAppVersion = '0.4.4';
-const int kAppBuildNumber = 35;
-const String kAppVersionFull = '0.4.4+35';
+const String kAppVersion = '0.4.5';
+const int kAppBuildNumber = 36;
+const String kAppVersionFull = '0.4.5+36';

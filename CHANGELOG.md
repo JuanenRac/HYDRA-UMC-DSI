@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.4.5] - Separate pause and continue, and the global stop by its name
+
 ### Fixed
 
 - **PLAY is off while a trajectory runs.** Paused, the panel offers "Start from point 1" (always asked) and "Continue" (long press), so PLAY no longer takes a paused arm back to its first point without a question.
