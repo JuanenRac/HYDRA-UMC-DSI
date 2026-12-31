@@ -85,6 +85,13 @@ class StopAllBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final latched = context.select<RobotViewModel, bool>((m) => m.globalStopLatched);
+    final newest = _newest(context);
+    if (!latched) return newest;
+    return Column(mainAxisSize: MainAxisSize.min, children: [const _LatchedNotice(), newest]);
+  }
+
+  Widget _newest(BuildContext context) {
     // Only the state of the global STOP matters here, not every message of the socket.
     final shown = context.select<RobotViewModel, (bool, StopAllResult?, String)>(
         (m) => (m.stopAllUnconfirmed, m.stopAllResult, m.activeServer?.username ?? ''));
@@ -118,6 +125,56 @@ class StopAllBanner extends StatelessWidget {
     final result = shown.$2;
     if (result == null) return const SizedBox.shrink();
     return _ResultBanner(result: result, me: shown.$3, onClose: vm.dismissStopAllResult);
+  }
+}
+
+/// Fixed while the global stop is in force; an administrator ends it from here after a question.
+class _LatchedNotice extends StatelessWidget {
+  const _LatchedNotice();
+
+  Future<void> _release(BuildContext context, RobotViewModel vm, AppLocalizations l10n) async {
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.globalStopReleaseTitle),
+        content: Text(l10n.globalStopReleaseMessage),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.commonCancel)),
+          FilledButton(
+            key: const Key('global-stop-release-confirm'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.globalStopRelease),
+          ),
+        ],
+      ),
+    );
+    if (go == true) await vm.releaseGlobalStop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vm = context.read<RobotViewModel>();
+    final l10n = AppLocalizations.of(context)!;
+    return Container(
+      key: const Key('global-stop-latched'),
+      width: double.infinity,
+      color: const Color(0xFF7F1D1D),
+      padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+      child: Row(
+        children: [
+          const Icon(Icons.front_hand, color: Colors.white),
+          const SizedBox(width: 8),
+          Expanded(child: Text(l10n.globalStopBanner, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700))),
+          if (vm.isAdmin && !vm.listenOnly)
+            TextButton(
+              key: const Key('global-stop-release'),
+              onPressed: () => _release(context, vm, l10n),
+              style: TextButton.styleFrom(foregroundColor: Colors.white),
+              child: Text(l10n.globalStopRelease),
+            ),
+        ],
+      ),
+    );
   }
 }
 

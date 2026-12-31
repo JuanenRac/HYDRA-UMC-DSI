@@ -8,5 +8,6 @@
   "/api/ecosystem/status",
   "/api/hydra-info",
   "/api/robot/{p}",
+  "/api/stop-all/release",
   "/api/tool-arms"
 ]

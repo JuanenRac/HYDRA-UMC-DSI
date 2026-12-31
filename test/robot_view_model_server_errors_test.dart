@@ -233,6 +233,18 @@ void main() {
     expect(vm.selectedRobot!.isPaused, isTrue);
   });
 
+  test('a second PAUSE stays a pause, and only continue sends paused false', () async {
+    final (server, vm) = await _signedIn(playing: true);
+
+    vm.sendCommand('pause');
+    vm.sendCommand('pause');
+    await _until(() => server.commands.length >= 2);
+    vm.sendCommand('resume');
+    await _until(() => server.commands.length >= 3);
+
+    expect([for (final c in server.commands) (c['params'] as Map)['paused']], [true, true, false]);
+  });
+
   test('while one jog is on the wire the next tick is dropped', () async {
     final (server, vm) = await _signedIn();
     server.commandDelay = const Duration(milliseconds: 400);

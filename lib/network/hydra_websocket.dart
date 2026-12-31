@@ -35,6 +35,9 @@ class HydraWebSocket {
   /// The `canota_progress` message (live progress of a flash cycle of a board, sent only to administrators). Without it the message is ignored.
   final void Function(Map<String, dynamic> message)? onCanOtaProgress;
 
+  /// The `stop-state` message (whether the global stop of the server is in force).
+  final void Function(Map<String, dynamic> message)? onStopState;
+
   late final common.HydraWebSocket _inner;
 
   HydraWebSocket({
@@ -48,6 +51,7 @@ class HydraWebSocket {
     this.onDelta,
     this.onClaims,
     this.onCanOtaProgress,
+    this.onStopState,
   }) {
     _inner = common.HydraWebSocket(
       host: host,
@@ -60,6 +64,7 @@ class HydraWebSocket {
       onDelta: onDelta,
       onClaims: onClaims,
       onCanOtaProgress: onCanOtaProgress,
+      onStopState: onStopState,
       httpClientFactory: createHttpClient,
     );
   }

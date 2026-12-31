@@ -73,7 +73,7 @@ extension HydraErrorText on HydraError {
       case HydraErrorKind.tlsFailed:
         return l10n.errTlsFailed;
       case HydraErrorKind.robotDisabled:
-        return l10n.errRobotDisabled(params['command'] ?? '');
+        return params['globalStop'] == 'true' ? l10n.errGlobalStop(params['command'] ?? '') : l10n.errRobotDisabled(params['command'] ?? '');
       case HydraErrorKind.enableNotAllowed:
         return l10n.errEnableNotAllowed;
       case HydraErrorKind.adminRequired:

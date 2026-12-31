@@ -159,6 +159,12 @@ class _ControlScreenState extends State<ControlScreen> {
             ),
           ),
         ),
+        if (robot != null && robot.combinedWith.isNotEmpty)
+          Padding(
+            key: const Key('control-combined'),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(_combinedLine(vm, robot, l10n)!, style: const TextStyle(color: Color(0xFFFBBF24), fontWeight: FontWeight.w700)),
+          ),
         if (robot != null)
           Expanded(
             child: Padding(
@@ -329,7 +335,8 @@ class _ControlScreenState extends State<ControlScreen> {
 
   /// PLAY: asks first (what will run, at which speed, who has the robot reserved) unless the person turned that off.
   Future<void> _play(RobotViewModel vm, RobotView robot, AppLocalizations l10n) async {
-    if (!playNeedsConfirmation(askBeforePlay: vm.confirmPlay, robotIsPlaying: robot.isPlaying)) {
+    // from a pause, "start from point 1" is always asked: the arm leaves where it stopped
+    if (!robot.isPaused && !playNeedsConfirmation(askBeforePlay: vm.confirmPlay, robotIsPlaying: robot.isPlaying)) {
       vm.sendCommand('play');
       return;
     }
@@ -347,7 +354,7 @@ class _ControlScreenState extends State<ControlScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(l10n.playConfirmTitle),
-        content: Text(l10n.playConfirmMessage(robot.name, recordedPointsCount(robot.raw), playSpeedPercent(robot.speed), reservation)),
+        content: Text(_alsoMoves(vm, robot, l10n, l10n.playConfirmMessage(robot.name, recordedPointsCount(robot.raw), playSpeedPercent(robot.speed), reservation))),
         actions: [
           TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.commonCancel)),
           FilledButton(onPressed: () => Navigator.of(dialogContext).pop(true), child: Text(l10n.playConfirmStart)),
@@ -355,6 +362,18 @@ class _ControlScreenState extends State<ControlScreen> {
       ),
     );
     if (go == true && mounted) vm.sendCommand('play');
+  }
+
+  /// [text], followed by the robots combined with [robot]: PLAY, HOME and the jog move them too.
+  String _alsoMoves(RobotViewModel vm, RobotView robot, AppLocalizations l10n, String text) {
+    final line = _combinedLine(vm, robot, l10n);
+    return line == null ? text : '$text\n$line';
+  }
+
+  String? _combinedLine(RobotViewModel vm, RobotView robot, AppLocalizations l10n) {
+    if (robot.combinedWith.isEmpty) return null;
+    final names = robot.combinedWith.map((id) => vm.state.robotById(id)?.name ?? '#$id').join(', ');
+    return l10n.dashboardCombinedWith(names);
   }
 
   Widget _playbackBar(RobotViewModel vm, RobotView? robot, AppLocalizations l10n) {
@@ -367,19 +386,45 @@ class _ControlScreenState extends State<ControlScreen> {
         children: [
           const StopAllButton(large: true),
           const SizedBox(width: 40),
-          IconButton.filled(
-            onPressed: !vm.listenOnly && robot != null && robot.online ? () => _play(vm, robot, l10n) : null,
-            icon: const Icon(Icons.play_arrow),
-            iconSize: 28,
-            style: IconButton.styleFrom(backgroundColor: const Color(0xFF15803D), minimumSize: const Size(56, 56)),
-          ),
+          // PLAY is off while a trajectory runs; paused, it is replaced by "start from point 1" (asked) and "continue".
+          if (robot?.isPaused == true)
+            OutlinedButton.icon(
+              key: const Key('play-restart'),
+              onPressed: !vm.listenOnly && robot!.online ? () => _play(vm, robot, l10n) : null,
+              icon: const Icon(Icons.replay),
+              label: Text(l10n.controlRestart),
+              style: OutlinedButton.styleFrom(minimumSize: const Size(56, 56)),
+            )
+          else
+            IconButton.filled(
+              key: const Key('play'),
+              onPressed: !vm.listenOnly && robot != null && robot.online && !robot.isPlaying ? () => _play(vm, robot, l10n) : null,
+              icon: const Icon(Icons.play_arrow),
+              iconSize: 28,
+              style: IconButton.styleFrom(backgroundColor: const Color(0xFF15803D), minimumSize: const Size(56, 56)),
+            ),
           const SizedBox(width: 20),
-          IconButton.filled(
-            onPressed: !vm.listenOnly && robot != null && robot.online && robot.isPlaying ? () => vm.sendCommand('pause') : null,
-            icon: Icon(robot?.isPaused == true ? Icons.play_arrow : Icons.pause),
-            iconSize: 28,
-            style: IconButton.styleFrom(backgroundColor: const Color(0xFFB45309), minimumSize: const Size(56, 56)),
-          ),
+          // Continue needs a long press: a second tap on PAUSE, in the same place, does nothing.
+          if (robot?.isPaused == true)
+            _LongPressButton(
+              key: const Key('resume'),
+              color: const Color(0xFFB45309),
+              icon: Icons.play_arrow,
+              tooltip: l10n.controlContinueHold,
+              enabled: !vm.listenOnly && robot!.online,
+              onConfirm: () {
+                HapticFeedback.mediumImpact();
+                vm.sendCommand('resume');
+              },
+            )
+          else
+            IconButton.filled(
+              key: const Key('pause'),
+              onPressed: !vm.listenOnly && robot != null && robot.online && robot.isPlaying ? () => vm.sendCommand('pause') : null,
+              icon: const Icon(Icons.pause),
+              iconSize: 28,
+              style: IconButton.styleFrom(backgroundColor: const Color(0xFFB45309), minimumSize: const Size(56, 56)),
+            ),
           const SizedBox(width: 40),
           _LongPressButton(
             color: robot?.isEnabled == false ? const Color(0xFF047857) : const Color(0xFF475569),
@@ -451,7 +496,7 @@ class _ControlScreenState extends State<ControlScreen> {
         context: context,
         builder: (dialogContext) => AlertDialog(
           title: Text(last ? l10n.homeResetStep2Title : l10n.homeResetStep1Title(robot.name)),
-          content: Text(last ? l10n.homeResetStep2Message(robot.name) : l10n.homeResetStep1Message),
+          content: Text(_alsoMoves(vm, robot, l10n, last ? l10n.homeResetStep2Message(robot.name) : l10n.homeResetStep1Message)),
           actions: [
             TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.commonCancel)),
             FilledButton(
@@ -484,7 +529,7 @@ class _LongPressButton extends StatelessWidget {
   final String tooltip;
   final VoidCallback onConfirm;
   final bool enabled;
-  const _LongPressButton({required this.color, required this.icon, required this.tooltip, required this.onConfirm, this.enabled = true});
+  const _LongPressButton({super.key, required this.color, required this.icon, required this.tooltip, required this.onConfirm, this.enabled = true});
 
   @override
   Widget build(BuildContext context) {

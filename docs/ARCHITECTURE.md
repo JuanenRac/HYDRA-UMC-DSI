@@ -89,6 +89,15 @@ network error is retried once with a 2 s timeout; a 429 (rate limit) or a 404
 nothing answers, a persistent "STOP not confirmed" banner stays until a later
 STOP gets an answer. The state is read again afterwards.
 
+While the global stop is in force (the server says so in `stop-state`, or it
+refuses a command with `global-stop-latched`) a fixed notice stays under the
+bar. An administrator can end it there, after a question, with
+`POST /api/stop-all/release`; it moves no robot.
+
+PLAY is off while a trajectory runs. Pause and continue are separate buttons
+(continue needs a long press), and a paused robot also offers "Start from
+point 1", which is always asked.
+
 ## 4. The one screen that isn't a straight port: 3D View
 
 `ui/three_d_screen.dart` does NOT embed HYDRA-UMC STUDIO's real Three.js
