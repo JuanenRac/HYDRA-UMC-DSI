@@ -201,8 +201,8 @@ packages:
     dependency: "direct main"
     description:
       path: "clients/dart_app_common"
-      ref: "v0.8.0.2"
-      resolved-ref: 28bc084d1fc16c8989faa62584f3310cfcb693d6
+      ref: "v0.8.0.3"
+      resolved-ref: 3d84dd59021c83bbb871e0ee294dd400a40d02a6
       url: "https://github.com/JuanenRac/HYDRA-UMC-SDK.git"
     source: git
     version: "0.2.0"

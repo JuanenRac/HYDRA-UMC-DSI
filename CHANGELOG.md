@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **PLAY is off while a trajectory runs.** Paused, the panel offers "Start from point 1" (always asked) and "Continue" (long press), so PLAY no longer takes a paused arm back to its first point without a question.
+- **Two taps on PAUSE no longer set the robot moving again:** pause and continue are two separate buttons.
+- **The questions of PLAY and HOME, and the Control tab, name the combined robots** that will move too.
+- **A global stop is called by its name** instead of "safe mode": a fixed notice stays while it is in force, and an administrator can release it from the panel after a question.
+- The shared package is the release 0.8.0.3 of the SDK.
+
 ### Added
 
 - Pictures of four screens in the README, in the eight languages, drawn with invented data.

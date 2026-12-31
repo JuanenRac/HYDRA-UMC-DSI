@@ -39,6 +39,16 @@ class _Vm extends RobotViewModel {
     stops++;
   }
 
+  int releases = 0;
+
+  @override
+  Future<void> releaseGlobalStop() async {
+    releases++;
+  }
+
+  @override
+  bool get isAdmin => true;
+
   void show({bool unconfirmed = false, StopAllResult? result}) {
     stopAllUnconfirmed = unconfirmed;
     stopAllResult = result;
@@ -75,6 +85,26 @@ Future<_Vm> _pump(WidgetTester tester) async {
 Future<AppLocalizations> _en() => AppLocalizations.delegate.load(const Locale('en'));
 
 void main() {
+  testWidgets('a global stop in force stays on screen and is released only after a question', (tester) async {
+    final vm = await _pump(tester);
+    expect(find.byKey(const Key('global-stop-latched')), findsNothing);
+
+    vm.applyStopState({'type': 'stop-state', 'state': {'software': 'stopped'}});
+    await tester.pump();
+    expect(find.byKey(const Key('global-stop-latched')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('global-stop-release')));
+    await tester.pumpAndSettle();
+    expect(vm.releases, 0);
+    await tester.tap(find.byKey(const Key('global-stop-release-confirm')));
+    await tester.pumpAndSettle();
+    expect(vm.releases, 1);
+
+    vm.applyStopState({'type': 'stop-state', 'state': {'software': 'ready'}});
+    await tester.pump();
+    expect(find.byKey(const Key('global-stop-latched')), findsNothing);
+  });
+
   testWidgets('one tap on the compact button sends the stop, with no confirmation', (tester) async {
     final vm = await _pump(tester);
     await tester.tap(find.byKey(const Key('stop-all')));

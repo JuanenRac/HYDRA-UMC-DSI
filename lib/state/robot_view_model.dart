@@ -341,6 +341,7 @@ class RobotViewModel extends ChangeNotifier {
     _jogsInFlight.clear();
     stopAllResult = null;
     stopAllUnconfirmed = false;
+    globalStopLatched = false;
     // The bearer token also leaves the live client, not just the stored copy.
     final client = apiClient;
     client?.authToken = null;
@@ -467,6 +468,8 @@ class RobotViewModel extends ChangeNotifier {
     final client = apiClient;
     if (server == null || client == null) return;
     connectionStatus = 'connecting';
+    // what another server said does not hold for this one: it says it again on the new socket
+    globalStopLatched = false;
     notifyListeners();
 
     try {
@@ -520,6 +523,7 @@ class RobotViewModel extends ChangeNotifier {
       },
       onDelta: _applyRobotDelta,
       onClaims: _applyClaimsPush,
+      onStopState: applyStopState,
       onCanOtaProgress: applyCanOtaProgress,
       onError: (error) {
         lastError = error;
@@ -1237,6 +1241,10 @@ class RobotViewModel extends ChangeNotifier {
       if (e.isJogNotArmed) return const HydraError(HydraErrorKind.jogNotArmed);
       final readOnlyKind = HydraErrorKind.values.asNameMap()['serverReadOnly'];
       if (readOnlyKind != null && e.code == 'server-read-only') return HydraError(readOnlyKind, {'command': command});
+      if (e.code == 'global-stop-latched') {
+        globalStopLatched = true;
+        return HydraError(HydraErrorKind.robotDisabled, {'command': command, 'globalStop': 'true'});
+      }
       if (e.isRobotDisabled) return HydraError(HydraErrorKind.robotDisabled, {'command': command});
       if (e.isEnableNotAllowed) return const HydraError(HydraErrorKind.enableNotAllowed);
       if (e.isAdminRequired) return const HydraError(HydraErrorKind.adminRequired);
@@ -1260,13 +1268,12 @@ class RobotViewModel extends ChangeNotifier {
     switch (command) {
       case 'play':
         _sendAtomicCommand(command, propagateToCombined: true, localMutate: (r) => r.setPlaying(true));
+      // Pause and continue are two commands with their own buttons, so a second tap on PAUSE never sets the robot
+      // moving again. Both go out as the server's `pause` with the state wanted.
       case 'pause':
-        // Sent as an explicit desired state, computed once from the selected
-        // robot and applied identically to its combined group. Toggling each
-        // member from its own local state let a pair drift in opposite
-        // directions, while the server resolves one desired state.
-        final paused = !(selectedRobot?.isPaused ?? false);
-        _sendAtomicCommand(command, params: {'paused': paused}, propagateToCombined: true, localMutate: (r) => r.setPaused(paused));
+      case 'resume':
+        final paused = command == 'pause';
+        _sendAtomicCommand('pause', params: {'paused': paused}, propagateToCombined: true, localMutate: (r) => r.setPaused(paused));
       case 'stop':
         _sendAtomicCommand(command, propagateToCombined: true, localMutate: (r) => r.stop());
       // Safe mode of the selected robot (only this robot, never its combined group). `disable` stops it and the server
@@ -1305,6 +1312,32 @@ class RobotViewModel extends ChangeNotifier {
   void dismissStopAllResult() {
     if (stopAllResult == null) return;
     stopAllResult = null;
+    notifyListeners();
+  }
+
+  /// The global stop of the server is in force: it said so (`stop-state`) or it refused a command because of it.
+  bool globalStopLatched = false;
+
+  /// The `stop-state` message of the server; anything incomplete leaves what is shown as it was.
+  @visibleForTesting
+  void applyStopState(Map<String, dynamic> message) {
+    final state = message['state'];
+    if (message['type'] != 'stop-state' || state is! Map) return;
+    final software = state['software'];
+    if (software != 'stopped' && software != 'ready') return;
+    globalStopLatched = software == 'stopped';
+    notifyListeners();
+  }
+
+  /// Ends the global stop (administrators only). It moves nothing: each robot is brought back by its own commands.
+  Future<void> releaseGlobalStop() async {
+    if (listenOnly) return;
+    try {
+      await _authed((c) => c.postJson('/api/stop-all/release', const Duration(seconds: 5)));
+      globalStopLatched = false;
+    } catch (e) {
+      lastError = _commandError('release', e);
+    }
     notifyListeners();
   }
 

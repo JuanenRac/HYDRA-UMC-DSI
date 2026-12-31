@@ -5,7 +5,7 @@
 //
 // PLAY asks first: the rules, the option (on until the person turns it off,
 // kept across launches) and the screen (what the dialog says, that cancelling
-// sends nothing, that a robot already playing is not asked about again).
+// sends nothing, that PLAY is off while a robot runs and that a paused one offers "continue" and "from point 1").
 // =============================================================================
 
 import 'package:flutter/material.dart';
@@ -38,7 +38,7 @@ class _RecordingViewModel extends RobotViewModel {
   void sendCommand(String command) => sent.add(command);
 }
 
-_RecordingViewModel _modelWithRobot({bool playing = false, double speed = 250, int points = 7}) {
+_RecordingViewModel _modelWithRobot({bool playing = false, bool paused = false, List<int> combinedWith = const [], double speed = 250, int points = 7}) {
   final vm = _RecordingViewModel();
   vm.state.raw['controllers'] = [
     {
@@ -49,8 +49,10 @@ _RecordingViewModel _modelWithRobot({bool playing = false, double speed = 250, i
           'name': 'ARM-1',
           'online': true,
           'recordedPoints': List.generate(points, (i) => {'x': i}),
-          'playbackState': {'isPlaying': playing, 'speed': speed},
+          'combinedWith': combinedWith,
+          'playbackState': {'isPlaying': playing, 'isPaused': paused, 'speed': speed},
         },
+        {'id': 2, 'name': 'ARM-2', 'online': true},
       ],
     },
   ];
@@ -80,10 +82,10 @@ Future<void> _pump(WidgetTester tester, RobotViewModel vm) async {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('PLAY asks when the option is on and the robot is not playing, and only then', () {
+  test('PLAY asks whenever the option is on', () {
     expect(playNeedsConfirmation(askBeforePlay: true, robotIsPlaying: false), isTrue);
     expect(playNeedsConfirmation(askBeforePlay: false, robotIsPlaying: false), isFalse);
-    expect(playNeedsConfirmation(askBeforePlay: true, robotIsPlaying: true), isFalse);
+    expect(playNeedsConfirmation(askBeforePlay: true, robotIsPlaying: true), isTrue);
     expect(playNeedsConfirmation(askBeforePlay: false, robotIsPlaying: true), isFalse);
   });
 
@@ -158,15 +160,49 @@ void main() {
     expect(vm.sent, ['play']);
   });
 
-  testWidgets('a robot that is already playing is not asked about again', (tester) async {
+  testWidgets('PLAY is off while the trajectory runs, and PAUSE only pauses', (tester) async {
     final vm = _modelWithRobot(playing: true);
     addTearDown(vm.dispose);
     await _pump(tester, vm);
 
-    await tester.tap(find.byIcon(Icons.play_arrow));
+    await tester.tap(find.byKey(const Key('play')));
+    await tester.pumpAndSettle();
+    expect(find.text('Start playback?'), findsNothing);
+    expect(vm.sent, isEmpty);
+
+    await tester.tap(find.byKey(const Key('pause')));
+    await tester.pump();
+    expect(vm.sent, ['pause']);
+  });
+
+  testWidgets('paused, a tap continues nothing and a long press does', (tester) async {
+    final vm = _modelWithRobot(playing: true, paused: true);
+    addTearDown(vm.dispose);
+    await _pump(tester, vm);
+
+    await tester.tap(find.byKey(const Key('resume')));
+    await tester.pump();
+    expect(vm.sent, isEmpty);
+
+    await tester.longPress(find.byKey(const Key('resume')));
+    await tester.pump();
+    expect(vm.sent, ['resume']);
+  });
+
+  testWidgets('paused, starting from point 1 asks even with the option off and names the combined robot', (tester) async {
+    final vm = _modelWithRobot(playing: true, paused: true, combinedWith: [2]);
+    addTearDown(vm.dispose);
+    await vm.setConfirmPlay(false);
+    await _pump(tester, vm);
+    expect(find.byKey(const Key('control-combined')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('play-restart')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Start playback?'), findsNothing);
+    expect(find.textContaining('Combined With: ARM-2'), findsNWidgets(2));
+    expect(vm.sent, isEmpty);
+    await tester.tap(find.text('Start'));
+    await tester.pumpAndSettle();
     expect(vm.sent, ['play']);
   });
 }
