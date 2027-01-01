@@ -44,6 +44,7 @@ class _Server {
   final List<String> robotCommands = [];
   String validToken = 'token-1';
   int refreshCalls = 0;
+  bool refreshRefused = false;
 
   _Server(this.http) {
     http.listen((request) async {
@@ -82,8 +83,12 @@ class _Server {
         }));
       } else if (route == 'POST /api/refresh') {
         refreshCalls++;
-        validToken = 'token-2';
-        request.response.write(jsonEncode({'success': true, 'token': 'token-2', 'refreshToken': 'refresh-2'}));
+        if (refreshRefused) {
+          request.response.write(jsonEncode({'success': false}));
+        } else {
+          validToken = 'token-2';
+          request.response.write(jsonEncode({'success': true, 'token': 'token-2', 'refreshToken': 'refresh-2'}));
+        }
       } else if (route == 'POST /api/logout') {
         request.response.write(jsonEncode({'success': true}));
       } else if (route == 'GET /api/system/metrics') {
@@ -276,5 +281,27 @@ void main() {
     expect(vm.stopAllUnconfirmed, isTrue);
     vm.logout();
     expect(vm.stopAllUnconfirmed, isFalse);
+  });
+
+  test('a STOP the server refused for a dead session stays said after the forced sign-out', () async {
+    final (server, vm) = await _signedIn();
+    server.validToken = 'something-else';
+    server.refreshRefused = true;
+
+    await vm.stopAll();
+
+    expect(vm.isLoggedIn, isFalse);
+    expect(vm.stopAllUnconfirmed, isTrue);
+  });
+
+  test('signing out forgets the robots and the chosen one', () async {
+    final (_, vm) = await _signedIn();
+    await _until(() => vm.selectedRobotId != null);
+    expect(vm.robots, isNotEmpty);
+
+    vm.logout();
+
+    expect(vm.robots, isEmpty);
+    expect(vm.selectedRobotId, isNull);
   });
 }

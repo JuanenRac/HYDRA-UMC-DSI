@@ -40,6 +40,7 @@
   "controlStopHold": "STOP (mantener)",
   "stopAllLabel": "STOP",
   "stopAllTooltip": "STOP: parar todos los robots",
+  "stopNotConfirmedSignedOut": "STOP sin confirmar: usa la seta de emergencia",
   "stopAllRetry": "Reintentar",
   "stopAllSummary": "STOP: {stopped} parados, {failed} con fallo",
   "@stopAllSummary": {"placeholders": {"stopped": {"type": "int"}, "failed": {"type": "int"}}},

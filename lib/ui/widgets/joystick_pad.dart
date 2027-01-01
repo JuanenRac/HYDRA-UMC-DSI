@@ -20,7 +20,10 @@ class JoystickPad extends StatelessWidget {
   final void Function(int dx, int dy, int dz) onJog;
   final bool enabled;
 
-  const JoystickPad({super.key, required this.onJog, this.enabled = true});
+  /// A change of this number ends the repetition of a button that is still held.
+  final int haltSignal;
+
+  const JoystickPad({super.key, required this.onJog, this.enabled = true, this.haltSignal = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -67,6 +70,7 @@ class JoystickPad extends StatelessWidget {
   Widget _padButton(IconData icon, int dx, int dy, int dz) {
     return _RepeatButton(
       enabled: enabled,
+      haltSignal: haltSignal,
       onTick: () => onJog(dx, dy, dz),
       child: Container(
         decoration: BoxDecoration(
@@ -82,6 +86,7 @@ class JoystickPad extends StatelessWidget {
   Widget _zButton(IconData icon, int dz, Color color) {
     return _RepeatButton(
       enabled: enabled,
+      haltSignal: haltSignal,
       onTick: () => onJog(0, 0, dz),
       child: Container(
         decoration: BoxDecoration(
@@ -102,7 +107,8 @@ class _RepeatButton extends StatefulWidget {
   final VoidCallback onTick;
   final Widget child;
   final bool enabled;
-  const _RepeatButton({required this.onTick, required this.child, required this.enabled});
+  final int haltSignal;
+  const _RepeatButton({required this.onTick, required this.child, required this.enabled, required this.haltSignal});
 
   @override
   State<_RepeatButton> createState() => _RepeatButtonState();
@@ -119,6 +125,13 @@ class _RepeatButtonState extends State<_RepeatButton> {
   }
 
   void _stop() => _timer?.cancel();
+
+  // A stop, a lost robot or a button switched off under the finger ends the repetition; the finger has to be lifted to start again.
+  @override
+  void didUpdateWidget(_RepeatButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.enabled || widget.haltSignal != oldWidget.haltSignal) _stop();
+  }
 
   @override
   void dispose() {

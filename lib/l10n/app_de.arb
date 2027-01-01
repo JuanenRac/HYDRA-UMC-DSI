@@ -40,6 +40,7 @@
   "controlStopHold": "STOP (halten)",
   "stopAllLabel": "STOP",
   "stopAllTooltip": "STOP: alle Roboter anhalten",
+  "stopNotConfirmedSignedOut": "STOP nicht bestätigt: den Not-Aus-Taster benutzen",
   "stopAllRetry": "Erneut versuchen",
   "stopAllSummary": "STOP: {stopped} angehalten, {failed} fehlgeschlagen",
   "@stopAllSummary": {"placeholders": {"stopped": {"type": "int"}, "failed": {"type": "int"}}},

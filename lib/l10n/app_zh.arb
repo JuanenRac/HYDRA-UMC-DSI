@@ -40,6 +40,7 @@
   "controlStopHold": "STOP（长按）",
   "stopAllLabel": "STOP",
   "stopAllTooltip": "STOP：停止所有机器人",
+  "stopNotConfirmedSignedOut": "STOP 未确认：请使用急停按钮",
   "stopAllRetry": "重试",
   "stopAllSummary": "STOP：已停止 {stopped} 台，失败 {failed} 台",
   "@stopAllSummary": {"placeholders": {"stopped": {"type": "int"}, "failed": {"type": "int"}}},

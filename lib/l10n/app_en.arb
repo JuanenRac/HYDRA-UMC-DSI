@@ -48,6 +48,7 @@
   "controlStopHold": "STOP (hold)",
   "stopAllLabel": "STOP",
   "stopAllTooltip": "STOP: stop all robots",
+  "stopNotConfirmedSignedOut": "STOP not confirmed: use the emergency stop button",
   "stopAllRetry": "Retry",
   "stopAllSummary": "STOP: {stopped} stopped, {failed} failed",
   "@stopAllSummary": {"placeholders": {"stopped": {"type": "int"}, "failed": {"type": "int"}}},

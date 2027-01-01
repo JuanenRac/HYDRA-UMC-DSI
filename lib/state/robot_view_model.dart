@@ -279,8 +279,15 @@ class RobotViewModel extends ChangeNotifier {
     }
   }
 
+  // The robots of one session are never shown, nor commanded, through the connection of another.
+  void _forgetRobots() {
+    state = HydraState();
+    selectedRobotId = null;
+  }
+
   Future<bool> login(ServerInfo server) async {
     _myUsername = null;
+    _forgetRobots();
     // A sign-out still erasing the previous session must finish first.
     await _pendingLogout;
     // Close out any previous session's client before replacing it - each
@@ -342,6 +349,7 @@ class RobotViewModel extends ChangeNotifier {
     stopAllResult = null;
     stopAllUnconfirmed = false;
     globalStopLatched = false;
+    _forgetRobots();
     // The bearer token also leaves the live client, not just the stored copy.
     final client = apiClient;
     client?.authToken = null;
@@ -367,7 +375,11 @@ class RobotViewModel extends ChangeNotifier {
     if (!isLoggedIn) return;
     lastError = const HydraError(HydraErrorKind.wsAuthRejected);
     connectionStatus = 'disconnected';
+    // A STOP that was never answered stays said on the sign-in screen: the robots may still be moving.
+    final unconfirmed = stopAllUnconfirmed;
     logout();
+    stopAllUnconfirmed = unconfirmed;
+    notifyListeners();
   }
 
   Future<bool> _attemptTokenRefresh() async {
@@ -1265,6 +1277,10 @@ class RobotViewModel extends ChangeNotifier {
   }
 
   void sendCommand(String command) {
+    if (command == 'stop' || command == 'disable') {
+      jogHalts++;
+      notifyListeners();
+    }
     switch (command) {
       case 'play':
         _sendAtomicCommand(command, propagateToCombined: true, localMutate: (r) => r.setPlaying(true));
@@ -1300,6 +1316,9 @@ class RobotViewModel extends ChangeNotifier {
 
   /// The newest answer of the global STOP, shown until the user closes it.
   StopAllResult? stopAllResult;
+
+  /// Counts the stops asked from this panel: a jog button still held down stops repeating when it changes.
+  int jogHalts = 0;
 
   /// True after a STOP that never got an answer (and until a later one does):
   /// the robots may still be moving, so the app keeps saying so.
@@ -1343,6 +1362,7 @@ class RobotViewModel extends ChangeNotifier {
 
   /// Stops every robot at once. Never throws.
   Future<void> stopAll() async {
+    jogHalts++;
     _stopAllInFlight++;
     notifyListeners();
     try {
