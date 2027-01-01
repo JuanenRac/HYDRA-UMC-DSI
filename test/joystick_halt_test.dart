@@ -16,7 +16,7 @@ void main() {
   Future<void> check(WidgetTester tester, {required bool enabled, required int haltSignal}) async {
     var ticks = 0;
     Widget pad({required bool enabled, required int haltSignal}) => MaterialApp(
-          home: Scaffold(body: Center(child: JoystickPad(enabled: enabled, haltSignal: haltSignal, onJog: (_, __, ___) => ticks++))),
+          home: Scaffold(body: Center(child: JoystickPad(enabled: enabled, haltSignal: haltSignal, onJog: (_, _, _) => ticks++))),
         );
     await tester.pumpWidget(pad(enabled: true, haltSignal: 0));
     final finger = await tester.startGesture(tester.getCenter(find.byIcon(Icons.north)));
