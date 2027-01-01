@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- A STOP that was not confirmed stays on the sign-in screen when the session ends by force.
+- The robots of a session are forgotten on signing out and on signing in, so another server never receives their numbers.
+- The STOP button of the selected robot is always available.
+- A jog button held down stops repeating after a stop or when it is switched off.
+
 ## [0.4.5] - Separate pause and continue, and the global stop by its name
 
 ### Fixed

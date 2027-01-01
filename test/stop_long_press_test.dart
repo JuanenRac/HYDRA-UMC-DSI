@@ -5,8 +5,8 @@
 //
 // The per-robot STOP keeps its long-press protection and its Tooltip does not
 // swallow the gesture: a real long press (as a finger on the touch panel gives
-// it) reaches the command, a quick tap does not, and a stop that is not
-// available does nothing.
+// it) reaches the command, a quick tap does not, and it is there also when the
+// screen shows the robot standing still.
 // =============================================================================
 
 import 'package:flutter/material.dart';
@@ -100,7 +100,7 @@ void main() {
     expect(vm.sent, isEmpty);
   });
 
-  testWidgets('a stop that is not available (the robot is idle) does nothing, even held', (tester) async {
+  testWidgets('the stop is available also when the screen shows the robot standing still', (tester) async {
     final vm = _modelWithRobot(playing: false);
     addTearDown(vm.dispose);
     await _pump(tester, vm);
@@ -108,6 +108,6 @@ void main() {
     await tester.longPress(find.byIcon(Icons.stop));
     await tester.pumpAndSettle();
 
-    expect(vm.sent, isEmpty);
+    expect(vm.sent, ['stop']);
   });
 }

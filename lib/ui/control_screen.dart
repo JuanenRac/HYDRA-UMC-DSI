@@ -47,6 +47,7 @@ String controlScreenShape(RobotViewModel vm) {
         [e.key, e.value.jog.maxAmount, e.value.jog.maxAbsolute, e.value.bedMaxC, e.value.armRequired, e.value.armTtlMs, e.value.jogArmedUntil],
     ],
     [for (final e in vm.jogArmedUntil.entries) [e.key, e.value.millisecondsSinceEpoch]],
+    vm.jogHalts,
     vm.accessBusy,
     vm.conditionalMode.toString(),
     vm.confirmPlay,
@@ -181,6 +182,7 @@ class _ControlScreenState extends State<ControlScreen> {
                       _jogStepSelector(vm, robot, l10n),
                       const SizedBox(height: 12),
                       JoystickPad(
+                        haltSignal: vm.jogHalts,
                         // Not while a trajectory is running: the server's
                         // playback and a jog would both write the same setpoint.
                         // When the administrator requires it, the jog also waits for
@@ -442,7 +444,8 @@ class _ControlScreenState extends State<ControlScreen> {
             color: const Color(0xFF991B1B),
             icon: Icons.stop,
             tooltip: isCombined ? l10n.controlStopAllHold : l10n.controlStopHold,
-            enabled: robot != null && robot.online && (robot.isPlaying || robot.isPaused),
+            // Always there: during a jog, a homing or a lost "online" mark it is needed all the same.
+            enabled: robot != null,
             onConfirm: () {
               HapticFeedback.mediumImpact();
               vm.sendCommand('stop');

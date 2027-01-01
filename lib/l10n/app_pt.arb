@@ -40,6 +40,7 @@
   "controlStopHold": "PARAR (manter)",
   "stopAllLabel": "STOP",
   "stopAllTooltip": "STOP: parar todos os robôs",
+  "stopNotConfirmedSignedOut": "STOP não confirmado: use o botão de emergência",
   "stopAllRetry": "Tentar novamente",
   "stopAllSummary": "STOP: {stopped} parados, {failed} com falha",
   "@stopAllSummary": {"placeholders": {"stopped": {"type": "int"}, "failed": {"type": "int"}}},

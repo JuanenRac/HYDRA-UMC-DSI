@@ -40,6 +40,7 @@
   "controlStopHold": "STOP (tieni premuto)",
   "stopAllLabel": "STOP",
   "stopAllTooltip": "STOP: ferma tutti i robot",
+  "stopNotConfirmedSignedOut": "STOP non confermato: usa il pulsante di emergenza",
   "stopAllRetry": "Riprova",
   "stopAllSummary": "STOP: {stopped} fermati, {failed} falliti",
   "@stopAllSummary": {"placeholders": {"stopped": {"type": "int"}, "failed": {"type": "int"}}},

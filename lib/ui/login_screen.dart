@@ -37,6 +37,7 @@ String loginScreenShape(RobotViewModel vm) {
     vm.pairedHost,
     vm.pairedPort,
     vm.lastError?.kind.name,
+    vm.stopAllUnconfirmed,
     vm.lastError?.params,
   ].join('|');
 }
@@ -250,6 +251,18 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       body: Column(
         children: [
+          if (vm.stopAllUnconfirmed)
+            Container(
+              key: const Key('stop-unconfirmed-signed-out'),
+              width: double.infinity,
+              color: const Color(0xFF991B1B),
+              padding: const EdgeInsets.all(12),
+              child: Text(
+                l10n.stopNotConfirmedSignedOut,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ),
           Expanded(
             child: Center(
               child: SingleChildScrollView(

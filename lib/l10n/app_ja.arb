@@ -40,6 +40,7 @@
   "controlStopHold": "STOP（長押し）",
   "stopAllLabel": "STOP",
   "stopAllTooltip": "STOP：全ロボットを停止",
+  "stopNotConfirmedSignedOut": "STOP が確認できません。非常停止ボタンを使ってください",
   "stopAllRetry": "再試行",
   "stopAllSummary": "STOP：{stopped}台停止、{failed}台失敗",
   "@stopAllSummary": {"placeholders": {"stopped": {"type": "int"}, "failed": {"type": "int"}}},
